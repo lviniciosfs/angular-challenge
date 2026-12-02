@@ -1,0 +1,54 @@
+<div style="display: flex; flex-direction: row;">
+    <div style="flex-direction: column; padding-right: 15px;">
+    <h3>To Do</h3>
+        @for(task of toDotasks; track task.id){
+            <div class="card">
+                <span>{{task.title}}</span>
+                <span>{{task.priority}}</span><br>
+                <button (click)="moveToInProgress(task.id)">Move To In Progress</button>
+                <button (click)="deleteToDoTask(task.id)">Delete</button>
+            </div>
+        }
+    </div>
+    <div style="flex-direction: column; padding-right: 15px;">
+        <h3>In Progress</h3>
+        @for(task of inProgressTask; track task.id){
+            <div class="card">
+                <span>{{task.title}}</span>
+                <span>{{task.priority}}</span>
+                <button (click)="moveToInProgress(task.id)">Move To Done</button>
+                <button (click)="deleteInProgressTask(task.id)">Delete</button>
+            </div>
+        }
+    </div>
+    <div style="flex-direction: column">
+        <h3>Done</h3>
+        @for(task of doneTask; track task.id){
+            <div class="card">
+                <span>{{task.title}}</span>
+                <span>{{task.priority}}</span>
+                <button (click)="deleteDoneTask(task.id)">Delete</button>
+            </div>
+        }
+    </div>
+</div>
+
+<form [formGroup]="taskForm" (ngSubmit)="addTask()">
+    <label>Title</label><br>
+    <input type="text" formControlName="title"><br>
+
+    <label>Description</label><br>
+    <input type="text" formControlName="description"><br>
+
+
+    <label>Priority</label><br>
+    <select name="" id="" formControlName="priority"><br>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+    </select>
+
+    <br>
+    <br>
+    <button type="submit">Add task</button>
+</form>
