@@ -1,0 +1,81 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.board {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.empty {
+  margin: 0;
+}
+
+.card {
+  position: relative;
+  cursor: grab;
+}
+
+.add-task-button {
+  margin-top: 8px;
+}
+
+.delete-button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.delete-button mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.delete-button:not(:disabled) {
+  color: red;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.priority-low {
+  color: blue;
+  font-size: 14px;
+}
+
+.priority-medium {
+  color: orange;
+  font-size: 14px;
+}
+
+.priority-high {
+  color: red;
+  border-color: red;
+  font-size: 14px;
+}
+
+.card mat-card-header {
+  padding-right: 40px;
+}

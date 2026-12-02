@@ -1,0 +1,71 @@
+<div class="toolbar">
+  <mat-form-field>
+    <mat-label>Search</mat-label>
+    <input matInput type="search" [formControl]="searchControl" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Priority Filter</mat-label>
+    <mat-select [formControl]="priorityFilterControl">
+      @for (priority of priorityFilters; track priority) {
+        <mat-option [value]="priority">{{ priority }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Sort By</mat-label>
+    <mat-select [formControl]="sortControlControl">
+      @for (choice of sortChoices; track choice.value) {
+        <mat-option [value]="choice.value">{{ choice.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<div class="board" cdkDropListGroup>
+  @for (column of columns; track column.status) {
+    <section class="column">
+      <h3>{{ column.status }} ({{ counts()[column.key] }})</h3>
+      <div
+        class="task-list"
+        cdkDropList
+        [cdkDropListData]="column.status"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for (task of board()[column.key]; track task.id) {
+          <mat-card class="card" cdkDrag [cdkDragData]="task">
+            <button
+              mat-icon-button
+              type="button"
+              class="delete-button"
+              aria-label="Delete task"
+              (click)="deleteTask(task.id)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+            <mat-card-header>
+              <mat-card-title class="title">{{ task.title }}</mat-card-title>
+              <mat-card-subtitle [class]="'priority-' + task.priority.toLowerCase()">{{ task.priority }}</mat-card-subtitle>
+            </mat-card-header>
+            @if (task.description) {
+              <mat-card-content>{{ task.description }}</mat-card-content>
+            }
+          </mat-card>
+        } @empty {
+          <p class="empty">No tasks.</p>
+        }
+      </div>
+      @if (column.status === 'To Do') {
+        <button
+          class="add-task-button"
+          mat-flat-button
+          type="button"
+          (click)="openAddTaskDialog()"
+        >
+          Add task
+        </button>
+      }
+    </section>
+  }
+</div>

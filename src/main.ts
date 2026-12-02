@@ -1,17 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { Task } from './app/task/task';
+import { TaskComponent } from './app/task/task.component';
 
 @Component({
   selector: 'app-root',
-  imports: [Task],
+  imports: [TaskComponent],
   template: `
-    <app-task><app-task>
+    <app-task />
   `,
 })
-export class App {
-  name = 'Angular';
-  counter = signal(0);
-}
+export class App {}
 
 bootstrapApplication(App);
