@@ -11,4 +11,4 @@
     - Renamed the files for better readability
 
 - To Run
-    - Just run 'npm i' and 'npm start'
+    - Just run 'npm i' and 'npm run start'
